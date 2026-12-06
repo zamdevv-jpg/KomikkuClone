@@ -1,0 +1,9 @@
+<?php
+
+/**
+ * InfinityFree Bridge Index
+ * File ini diletakkan di root /htdocs/ agar InfinityFree mengenali index.php
+ * dan meneruskan request ke Laravel public controller.
+ */
+
+require_once __DIR__ . '/public/index.php';

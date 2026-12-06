@@ -1,0 +1,28 @@
+DirectoryIndex index.php public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keamanan: Blokir akses langsung ke file sensitif
+    <FilesMatch "^\.env|composer\.(json|lock)|package(-lock)?\.json|\.git">
+        <IfModule !mod_authz_core.c>
+            Order allow,deny
+            Deny from all
+        </IfModule>
+        <IfModule mod_authz_core.c>
+            Require all denied
+        </IfModule>
+    </FilesMatch>
+
+    # Jangan rewrite jika URL sudah menuju ke folder public/
+    RewriteCond %{REQUEST_URI} ^/public/
+    RewriteRule ^ - [L]
+
+    # Arahkan root / ke public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Rewrite request aset atau halaman ke folder public/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
